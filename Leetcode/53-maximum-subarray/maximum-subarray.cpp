@@ -11,15 +11,15 @@ public:
 
             if (nums[i] > curr + nums[i]) {
                 curr = nums[i];
-                tempStart = i;
+                // tempStart = i;
             } else {
                 curr += nums[i];
             }
 
             if (curr > mx) {
                 mx = curr;
-                start = tempStart;
-                end = i;
+                // start = tempStart;
+                // end = i;
             }
         }
         return mx;
