@@ -8,6 +8,7 @@ public:
             prefSum+=x;
             if(mp.find(prefSum-k) != mp.end())c+=mp[prefSum-k];
             mp[prefSum]++;
+        
         }
         return c;
     }
