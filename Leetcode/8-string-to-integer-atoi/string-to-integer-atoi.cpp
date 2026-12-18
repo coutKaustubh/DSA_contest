@@ -1,16 +1,19 @@
 class Solution {
 public:
+    int recursiveApproachStoi(int i,long long result,int &sign , string &s){
+        if (i >= s.size())return result * sign;
+        if (s[i] < '0' || s[i] >'9')return result*sign;
+        result = result * 10 + (s[i] - '0');
+        if (result * sign > INT_MAX)return INT_MAX;
+        if (result * sign < INT_MIN)return INT_MIN;
+        return recursiveApproachStoi(i+1,result,sign,s);
+    }
     int myAtoi(string s) {
         int i = 0;
-
-        // Skip leading whitespaces
         while (s[i] == ' ') {
             i++;
         }
-
         int sign = 1;
-
-        // Check for optional sign
         if (s[i] == '+' || s[i] == '-') {
             if (s[i] == '-') {
                 sign = -1;
@@ -18,24 +21,7 @@ public:
             i++;
         }
 
-        long result = 0;
-
-        // Process digits and calculate the result
-        while (s[i] >= '0' && s[i] <= '9') {
-            result = result * 10 + (s[i] - '0');
-
-            // Check for overflow and underflow
-            if (result * sign > INT_MAX) {
-                return INT_MAX;
-            }
-
-            if (result * sign < INT_MIN) {
-                return INT_MIN;
-            }
-
-            i++;
-        }
-
-        return (result * sign);
+        long long result = 0;
+        return recursiveApproachStoi(i,result,sign,s);
     }
 };
