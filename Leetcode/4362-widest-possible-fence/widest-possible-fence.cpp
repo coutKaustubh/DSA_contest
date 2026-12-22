@@ -15,7 +15,7 @@ public:
                 auto [y,fy] = a[j];
                 mp[x+y] += min(fx,fy);
             }
-            mp[2*x] += fx/2;
+            mp[2*x] += fx/2; //if ek hi plank hua to fx = 1 therefore fx/2 = 0  so koi dikkt nhi h ye ensure kr rha ki egar 2 plank h toh usko jodna
         }
         int mx=0;
         for(auto x:mp){

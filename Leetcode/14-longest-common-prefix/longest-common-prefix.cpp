@@ -1,13 +1,16 @@
 class Solution {
 public:
     string longestCommonPrefix(vector<string>& v) {
-        sort(v.begin(), v.end());
-        string first = v[0];
-        string last = v[v.size()-1];
         string ans="";
-        for(int i=0;i<first.size();i++){
-            if(first[i] == last[i])ans+=first[i];
-            else break;
+        sort(v.begin(),v.end());
+        //sort krne ki vajah se ye confirm kr pa rhe ki agar pehle akhri me same prefixes h toh beech wale lexicographicaaaly bhi beech me ayneg therefore would share same prefixes
+        int n=v.size();
+        string first=v[0],last=v[n-1];
+        for(int i=0;i<min(first.size(),last.size());i++){
+            if(first[i]!=last[i]){
+                return ans;
+            }
+            ans+=first[i];
         }
         return ans;
     }
