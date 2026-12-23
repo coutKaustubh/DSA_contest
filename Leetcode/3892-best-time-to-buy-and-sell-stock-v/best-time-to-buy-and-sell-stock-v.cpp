@@ -1,4 +1,4 @@
-//its a brute recursive sol
+//if you are reading this on first read all tle sequentially to understand this
 class Solution {
 public:
     long long maximumProfit(vector<int>& prices, int k) {
