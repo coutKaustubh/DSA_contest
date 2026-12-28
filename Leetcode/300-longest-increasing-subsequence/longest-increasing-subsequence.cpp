@@ -1,17 +1,17 @@
 class Solution {
 public:
+    //best sol but not intuitive
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
-        vector<int>next(n+1),curr(n+1);
-        for(int ind=n-1;ind>=0;ind--){
-            for(int prev = ind-1;prev>=-1;prev--) //bcz prev hmesha chota hi hoga curr ind se toh usko ind se ek kam se hi start krenge
-            {
-                int len = next[prev+1]; // prev+1 , bcz coordinate normalize from -1 to n-1 to 0 - n
-                if(prev == -1 || nums[ind] > nums[prev])  len = max(len,1 + next[ind+1]);
-                curr[prev+1] = len;
+        vector<int>dp(n,1);
+        int mx=0;
+        for(int i =0;i<n;i++){
+            for(int prev = 0;prev<i;prev++){
+                if(nums[i] > nums[prev]) dp[i] = max(dp[i] , 1+dp[prev]);
             }
-            next = curr;
+            mx = max(mx,dp[i]);
+            
         }
-        return next[-1+1];
+        return mx;
     }
 };
