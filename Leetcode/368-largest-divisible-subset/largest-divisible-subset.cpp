@@ -10,7 +10,7 @@ public:
         int maxi = 0;
         for(int i =0;i<n;i++){
             for(int prev = 0;prev<i;prev++){
-                if(nums[i]%nums[prev]==0) {
+                if(nums[i]%nums[prev]==0) { //bit diff
                     if(dp[i]<1+dp[prev]){
                         dp[i] = 1+dp[prev];
                         hash[i] = prev;
